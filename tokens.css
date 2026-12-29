@@ -1,0 +1,11 @@
+:root {
+  --dv-color-ivory: #f7f0e8;
+  --dv-color-blush: #e8c8cc;
+  --dv-color-dusty-rose: #c58f9b;
+  --dv-color-burgundy: #551f36;
+  --dv-color-gold: #d6b77a;
+  --dv-color-brown: #30211e;
+  --dv-radius-md: 0.75rem;
+  --dv-radius-pill: 9999px;
+  --dv-focus-ring: 2px solid var(--dv-color-burgundy);
+}
