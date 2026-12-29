@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DesignVault — Accessible UI Component Kit</title>
+  <link rel="stylesheet" href="./tokens.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      background: var(--dv-color-ivory);
+      color: var(--dv-color-brown);
+      line-height: 1.6;
+    }
+    :focus-visible {
+      outline: var(--dv-focus-ring);
+      outline-offset: 3px;
+    }
+    header {
+      background: linear-gradient(135deg, #30211e 0%, #551f36 100%);
+      color: var(--dv-color-ivory);
+      padding: 3.5rem 1.5rem 3rem;
+      text-align: center;
+      border-bottom: 3px solid var(--dv-color-gold);
+    }
+    .eyebrow {
+      display: inline-block;
+      font-family: ui-monospace, monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--dv-color-gold);
+      border: 1px solid rgba(214, 183, 122, 0.55);
+      padding: 0.3rem 0.9rem;
+      border-radius: var(--dv-radius-pill);
+    }
+    h1 {
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      margin: 0.9rem 0 0.4rem;
+    }
+    header p { max-width: 620px; margin: 0 auto; color: var(--dv-color-blush); }
+    main { max-width: 1040px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; display: grid; gap: 2rem; }
+    section.card {
+      background: #fffdf9;
+      border: 1px solid rgba(214, 183, 122, 0.65);
+      border-radius: 1.25rem;
+      padding: 1.75rem;
+      box-shadow: 0 12px 30px -18px rgba(85, 31, 54, 0.25);
+    }
+    h2 { font-family: Georgia, serif; font-size: 1.75rem; margin: 0 0 0.35rem; color: var(--dv-color-burgundy); }
+    .sub { margin: 0 0 1.25rem; font-size: 0.92rem; color: #5a4640; }
+    .swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.9rem; }
+    .swatch {
+      border: 1px solid rgba(48, 33, 30, 0.14);
+      border-radius: var(--dv-radius-md);
+      overflow: hidden;
+      background: #fff;
+      cursor: pointer;
+      padding: 0;
+      text-align: left;
+      transition: transform 0.15s ease;
+    }
+    .swatch:hover { transform: translateY(-2px); }
+    .swatch .chip { height: 74px; }
+    .swatch .meta { padding: 0.55rem 0.7rem; font-size: 0.8rem; }
+    .swatch .meta strong { display: block; color: var(--dv-color-brown); }
+    .swatch .meta code { color: #6c534c; font-size: 0.75rem; }
+    .row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+    .btn {
+      font: inherit;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.6rem 1.25rem;
+      border-radius: var(--dv-radius-pill);
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: filter 0.15s ease, background 0.15s ease;
+    }
+    .btn-primary { background: var(--dv-color-burgundy); color: var(--dv-color-ivory); border-color: var(--dv-color-gold); }
+    .btn-primary:hover { filter: brightness(1.12); }
+    .btn-secondary { background: var(--dv-color-gold); color: var(--dv-color-brown); }
+    .btn-secondary:hover { filter: brightness(1.06); }
+    .btn-outline { background: transparent; color: var(--dv-color-burgundy); border-color: var(--dv-color-burgundy); }
+    .btn-outline:hover { background: var(--dv-color-blush); }
+    .btn-ghost { background: transparent; color: var(--dv-color-brown); }
+    .btn-ghost:hover { background: rgba(232, 200, 204, 0.45); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      font-family: ui-monospace, monospace; font-size: 0.72rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      padding: 0.28rem 0.75rem; border-radius: var(--dv-radius-pill);
+      border: 1px solid var(--dv-color-gold); background: var(--dv-color-ivory); color: var(--dv-color-burgundy);
+    }
+    .badge.blush { background: var(--dv-color-blush); border-color: var(--dv-color-dusty-rose); }
+    .badge.dark { background: var(--dv-color-burgundy); color: var(--dv-color-ivory); }
+    .badge.live { background: #e8f5ee; border-color: #2f7d53; color: #1d5135; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+    label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--dv-color-burgundy); }
+    input, select, textarea {
+      margin-top: 0.35rem; width: 100%; font: inherit; font-size: 0.92rem;
+      padding: 0.55rem 0.8rem; border-radius: 0.65rem;
+      border: 1.5px solid rgba(197, 143, 155, 0.75); background: #fff; color: var(--dv-color-brown);
+    }
+    [role="tablist"] { display: flex; flex-wrap: wrap; gap: 0.5rem; border-bottom: 1px solid rgba(214, 183, 122, 0.6); padding-bottom: 0.75rem; }
+    [role="tab"] {
+      background: transparent; border: 1px solid transparent; border-radius: var(--dv-radius-pill);
+      padding: 0.45rem 1rem; font: inherit; font-weight: 600; font-size: 0.88rem;
+      color: #5a4640; cursor: pointer;
+    }
+    [role="tab"][aria-selected="true"] {
+      background: var(--dv-color-burgundy); color: var(--dv-color-ivory); border-color: var(--dv-color-gold);
+    }
+    [role="tabpanel"] { padding-top: 1rem; font-size: 0.94rem; }
+    dialog {
+      border: 2px solid var(--dv-color-gold);
+      border-radius: 1.25rem;
+      padding: 1.75rem;
+      max-width: 460px;
+      width: calc(100% - 2rem);
+      background: #fffdf9;
+      color: var(--dv-color-brown);
+      box-shadow: 0 24px 60px rgba(28, 17, 13, 0.45);
+    }
+    dialog::backdrop { background: rgba(28, 17, 13, 0.62); backdrop-filter: blur(4px); }
+    .toast {
+      position: fixed; bottom: 1.25rem; left: 50%; transform: translateX(-50%);
+      background: var(--dv-color-brown); color: var(--dv-color-ivory);
+      border: 1px solid var(--dv-color-gold); padding: 0.55rem 1.2rem;
+      border-radius: var(--dv-radius-pill); font-size: 0.85rem;
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+    }
+    .toast.show { opacity: 1; }
+    footer { text-align: center; padding: 1.5rem 1rem 3rem; font-size: 0.85rem; color: #5a4640; }
+    footer a { color: var(--dv-color-burgundy); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="eyebrow">CASE #008 · Accessible UI Kit</span>
+    <h1>DesignVault</h1>
+    <p>Semantic design tokens and keyboard-accessible primitives built by Kokila Mishra — zero bloat, real ARIA patterns.</p>
+    <div class="row" style="justify-content:center; margin-top:1.25rem;">
+      <a class="btn btn-secondary" href="https://github.com/kk146/designvault-ui-kit" target="_blank" rel="noreferrer noopener" style="text-decoration:none;">GitHub Repository</a>
+      <a class="btn btn-outline" href="https://the-developer-hotline.vercel.app/projects/designvault-ui-kit" target="_blank" rel="noreferrer noopener" style="text-decoration:none; color:#f7f0e8; border-color:#d6b77a;">Back to 3D Portfolio</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="card" aria-labelledby="tokens-heading">
+      <h2 id="tokens-heading">Semantic Color Tokens</h2>
+      <p class="sub">Click any swatch to copy its CSS variable and hex value.</p>
+      <div class="swatches" id="swatches"></div>
+    </section>
+
+    <section class="card" aria-labelledby="buttons-heading">
+      <h2 id="buttons-heading">Buttons &amp; Status Badges</h2>
+      <p class="sub">Accessible contrast, pill silhouettes, clear hover &amp; keyboard focus states.</p>
+      <div class="row" style="margin-bottom:1.1rem;">
+        <button type="button" class="btn btn-primary" data-toast="Primary button activated">Primary Action</button>
+        <button type="button" class="btn btn-secondary" data-toast="Secondary button activated">Champagne CTA</button>
+        <button type="button" class="btn btn-outline" data-toast="Outline button activated">Outline</button>
+        <button type="button" class="btn btn-ghost" data-toast="Ghost button activated">Ghost</button>
+        <button type="button" class="btn btn-primary" disabled>Disabled</button>
+      </div>
+      <div class="row">
+        <span class="badge">Default</span>
+        <span class="badge blush">Design System</span>
+        <span class="badge dark">WCAG Focus</span>
+        <span class="badge live">Live Demo</span>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="tabs-heading">
+      <h2 id="tabs-heading">Accessible Tabs (Roving Tabindex)</h2>
+      <p class="sub">Powered by <code>nextRovingIndex()</code> from <code>src/a11y.js</code> — try Arrow Left/Right, Home, and End keys.</p>
+      <div role="tablist" aria-label="Component principles" id="tablist">
+        <button type="button" role="tab" id="tab-semantics" aria-controls="panel-semantics" aria-selected="true" tabindex="0">Semantics First</button>
+        <button type="button" role="tab" id="tab-keyboard" aria-controls="panel-keyboard" aria-selected="false" tabindex="-1">Keyboard Support</button>
+        <button type="button" role="tab" id="tab-tokens" aria-controls="panel-tokens" aria-selected="false" tabindex="-1">Design Tokens</button>
+      </div>
+      <div role="tabpanel" id="panel-semantics" aria-labelledby="tab-semantics">
+        Prefer native HTML elements (<code>&lt;button&gt;</code>, <code>&lt;dialog&gt;</code>, <code>&lt;label&gt;</code>) before adding custom ARIA roles.
+      </div>
+      <div role="tabpanel" id="panel-keyboard" aria-labelledby="tab-keyboard" hidden>
+        Every interactive control supports Tab focus, visible focus rings, Arrow-key roving tabindex, and Escape dismissal.
+      </div>
+      <div role="tabpanel" id="panel-tokens" aria-labelledby="tab-tokens" hidden>
+        One shared CSS custom-property layer (<code>tokens.css</code>) keeps colors, radii, and focus states consistent across apps.
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="forms-heading">
+      <h2 id="forms-heading">Forms &amp; Native Accessible Dialog</h2>
+      <p class="sub">Properly labeled inputs paired with a native HTML <code>&lt;dialog&gt;</code> modal (press Escape to close).</p>
+      <div class="form-grid" style="margin-bottom:1.25rem;">
+        <label>Full Name<input type="text" placeholder="Kokila Mishra" /></label>
+        <label>Role Track
+          <select>
+            <option>Frontend Engineer</option>
+            <option>Backend Engineer</option>
+            <option>Cloud / DevOps</option>
+            <option>Software Engineer</option>
+          </select>
+        </label>
+      </div>
+      <button type="button" class="btn btn-primary" id="open-dialog">Open Accessible Dialog</button>
+    </section>
+  </main>
+
+  <dialog id="demo-dialog" aria-labelledby="dialog-title">
+    <h2 id="dialog-title" style="margin-top:0;">Native &lt;dialog&gt; Modal</h2>
+    <p>Focus moves inside automatically, background clicks stay blocked, and pressing <strong>Escape</strong> returns focus cleanly.</p>
+    <div class="row" style="justify-content:flex-end; margin-top:1.25rem;">
+      <button type="button" class="btn btn-outline" id="close-dialog">Close (Esc)</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer>
+    Part of <a href="https://the-developer-hotline.vercel.app">The Developer Hotline</a> by Kokila Mishra
+  </footer>
+
+  <script type="module">
+    import { nextRovingIndex } from './src/a11y.js';
+
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    const palette = [
+      ['Ivory', '--dv-color-ivory', '#F7F0E8'],
+      ['Blush', '--dv-color-blush', '#E8C8CC'],
+      ['Dusty Rose', '--dv-color-dusty-rose', '#C58F9B'],
+      ['Burgundy', '--dv-color-burgundy', '#551F36'],
+      ['Gold', '--dv-color-gold', '#D6B77A'],
+      ['Deep Brown', '--dv-color-brown', '#30211E'],
+    ];
+    const swatchEl = document.getElementById('swatches');
+    palette.forEach(([name, cssVar, hex]) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'swatch';
+      btn.innerHTML = `<div class="chip" style="background:${hex}"></div><div class="meta"><strong>${name}</strong><code>${hex}</code></div>`;
+      btn.onclick = async () => {
+        try { await navigator.clipboard.writeText(`var(${cssVar})`); } catch {}
+        showToast(`Copied var(${cssVar}) (${hex})`);
+      };
+      swatchEl.appendChild(btn);
+    });
+
+    document.querySelectorAll('[data-toast]').forEach((b) => {
+      b.addEventListener('click', () => showToast(b.getAttribute('data-toast')));
+    });
+
+    const tabs = [...document.querySelectorAll('[role="tab"]')];
+    const panels = [...document.querySelectorAll('[role="tabpanel"]')];
+    function activate(index) {
+      tabs.forEach((t, i) => {
+        const sel = i === index;
+        t.setAttribute('aria-selected', String(sel));
+        t.tabIndex = sel ? 0 : -1;
+        panels[i].hidden = !sel;
+      });
+    }
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => activate(idx));
+      tab.addEventListener('keydown', (e) => {
+        const next = nextRovingIndex(idx, e.key, tabs.length);
+        if (next !== idx) {
+          e.preventDefault();
+          activate(next);
+          tabs[next].focus();
+        }
+      });
+    });
+
+    const dialog = document.getElementById('demo-dialog');
+    document.getElementById('open-dialog').onclick = () => dialog.showModal();
+    document.getElementById('close-dialog').onclick = () => dialog.close();
+  </script>
+</body>
+</html>
